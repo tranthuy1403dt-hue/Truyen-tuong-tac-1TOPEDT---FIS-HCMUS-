@@ -47,19 +47,23 @@
     return { id: categoryId || 'original', label: 'Truyện sáng tác mới', icon: '✨', color: 'coral' };
   }
 
-  function encodeImagePath(filename) {
-    var clean = String(filename || '').replace(/^\/+/, '');
-    if (typeof clean.normalize === 'function') {
-      clean = clean.normalize('NFC');
-    }
-    var encodedPath = clean
-      .split('/')
-      .map(function (part) {
-        return encodeURIComponent(part);
-      })
-      .join('/');
-    return 'image/' + encodedPath;
+function encodeImagePath(filename, folder) {
+  var dir = String(folder || 'image').replace(/^\/+|\/+$/g, '');
+  var clean = String(filename || '').replace(/^\/+/, '');
+  if (typeof dir.normalize === 'function') {
+    dir = dir.normalize('NFC');
   }
+  if (typeof clean.normalize === 'function') {
+    clean = clean.normalize('NFC');
+  }
+  var encodedClean = clean
+    .split('/')
+    .map(function (part) {
+      return encodeURIComponent(part);
+    })
+    .join('/');
+  return dir + '/' + encodedClean;
+}
 
   function stripVietnameseTones(str) {
     return String(str || '')
