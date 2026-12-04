@@ -48,11 +48,17 @@
   }
 
   function encodeImagePath(filename) {
-    var clean = String(filename || '');
+    var clean = String(filename || '').replace(/^\/+/, '');
     if (typeof clean.normalize === 'function') {
       clean = clean.normalize('NFC');
     }
-    return 'images/' + encodeURIComponent(clean);
+    var encodedPath = clean
+      .split('/')
+      .map(function (part) {
+        return encodeURIComponent(part);
+      })
+      .join('/');
+    return 'image/' + encodedPath;
   }
 
   function stripVietnameseTones(str) {
